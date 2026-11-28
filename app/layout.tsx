@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     description: "Plan and review sacrament meeting agendas.",
     images: [
       {
-        url: "/meeting-illustration.svg", // Assuming you have this in your public folder
+        url: "/church.webp",
         width: 800,
         height: 600,
         alt: "Sacrament Meeting Illustration",
