@@ -4,12 +4,27 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: "Sacrament Meeting Planner",
-  description: "Plan and review sacrament meeting agendas.",
+  title: {
+    default: "Sacrament Meeting Planner",
+    template: "%s | Sacrament Meeting Planner",
+  },
+  description: "Plan and review sacrament meeting agendas for the bishopric.",
+  openGraph: {
+    title: "Sacrament Meeting Planner",
+    description: "Plan and review sacrament meeting agendas.",
+    images: [
+      {
+        url: "/meeting-illustration.svg", // Assuming you have this in your public folder
+        width: 800,
+        height: 600,
+        alt: "Sacrament Meeting Illustration",
+      },
+    ],
+  },
 };
+
+const inter = Inter({ subsets: ["latin"] });
 
 export default function RootLayout({
   children,

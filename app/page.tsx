@@ -3,33 +3,31 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl text-center">
-      {/* Hero Image */}
-      <div className="mb-8 flex justify-center">
-        <Image
-          src="/church.webp" // <-- Make sure you have an image in your public folder!
-          alt="Sacrament Meeting"
-          width={600}
-          height={400}
-          className="rounded-lg shadow-md object-cover"
-          priority
-        />
+    <section className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col justify-end overflow-hidden px-6 pb-16 pt-12 text-center text-white">
+      <Image
+        src="/church.webp"
+        alt="A church building"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover -z-20"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-slate-900/10" />
+      <div className="relative z-0 mx-auto max-w-4xl">
+        <h1 className="mb-4 text-4xl font-bold sm:text-5xl">
+          Welcome to the Sacrament Meeting Planner
+        </h1>
+        <p className="mb-8 text-lg text-slate-100">
+          Easily plan, review, and print sacrament meeting agendas for your ward
+          or branch.
+        </p>
+        <Link
+          href="/meetings"
+          className="inline-block rounded-lg bg-white px-6 py-3 font-semibold text-slate-900 transition-colors hover:bg-slate-100"
+        >
+          View Upcoming Meetings
+        </Link>
       </div>
-
-      <h1 className="text-4xl font-bold mb-4">
-        Welcome to the Sacrament Meeting Planner
-      </h1>
-      <p className="text-lg text-slate-600 mb-8">
-        Easily plan, review, and print sacrament meeting agendas for your ward
-        or branch.
-      </p>
-
-      <Link
-        href="/meetings"
-        className="bg-slate-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-700 transition-colors"
-      >
-        View Upcoming Meetings
-      </Link>
-    </div>
+    </section>
   );
 }

@@ -4,6 +4,8 @@ import { z } from "zod";
 import { neon } from "@neondatabase/serverless";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isBishop, signIn } from "@/auth";
+import { AuthError } from "next-auth";
 
 // Initialize the Neon client
 const sql = neon(process.env.DATABASE_URL!);
@@ -50,6 +52,8 @@ export async function createMeeting(
   prevState: State,
   formData: FormData,
 ): Promise<State> {
+  if (!(await isBishop())) redirect("/login");
+
   const validatedFields = MeetingFormSchema.safeParse({
     date: formData.get("date"),
     meetingType: formData.get("meetingType"),
@@ -92,6 +96,8 @@ export async function updateMeeting(
   prevState: State,
   formData: FormData,
 ): Promise<State> {
+  if (!(await isBishop())) redirect("/login");
+
   const validatedFields = MeetingFormSchema.safeParse({
     date: formData.get("date"),
     meetingType: formData.get("meetingType"),
@@ -140,6 +146,8 @@ export async function updateMeeting(
 
 // 4. DELETE ACTION
 export async function deleteMeeting(id: string) {
+  if (!(await isBishop())) redirect("/login");
+
   try {
     await sql`DELETE FROM meetings WHERE id = ${id}`;
   } catch (error) {
@@ -147,4 +155,23 @@ export async function deleteMeeting(id: string) {
     throw new Error("Failed to delete meeting.");
   }
   revalidatePath("/meetings");
+}
+
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData,
+) {
+  try {
+    await signIn("credentials", formData);
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case "CredentialsSignin":
+          return "Invalid email or password.";
+        default:
+          return "Something went wrong.";
+      }
+    }
+    throw error;
+  }
 }
